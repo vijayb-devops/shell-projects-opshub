@@ -1,4 +1,5 @@
-# 🧹 Project 1 – Log Cleaner
+# 🧩 Shell Scripting Project Series – Project 1: Log Cleaner
+
 
 ## Step 1: Install AWS CLI
 Follow AWS official docs: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html
