@@ -28,10 +28,11 @@ aws-cli/2.15.X Python/3.X.X Windows/10 exe/AMD64
 ---
 
 ## Step 3: Configure AWS CLI
-Run:
-aws configure
 
-Fill in: 
+Run: aws configure
+
+Fill in:
+
 AWS Access Key ID [None]: <Paste your Access Key ID>  
 AWS Secret Access Key [None]: <Paste your Secret Access Key>  
 Default region name [None]: us-east-1  
