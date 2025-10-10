@@ -32,10 +32,10 @@ Run:
 aws configure
 
 Fill in:
-AWS Access Key ID [None]: <Paste your Access Key ID>
-AWS Secret Access Key [None]: <Paste your Secret Access Key>
-Default region name [None]: us-east-1
-Default output format [None]: json
+AWS Access Key ID [None]: <Paste your Access Key ID> 
+AWS Secret Access Key [None]: <Paste your Secret Access Key> 
+Default region name [None]: us-east-1 
+Default output format [None]: json 
 
 This saves credentials into: ~/.aws/credentials
 
