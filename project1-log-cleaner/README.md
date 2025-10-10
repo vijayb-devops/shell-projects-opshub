@@ -33,8 +33,8 @@ Run: aws configure
 
 Fill in:
 
-AWS Access Key ID [None]: <Paste your Access Key ID>  
-AWS Secret Access Key [None]: <Paste your Secret Access Key>  
+AWS Access Key ID [None]: Paste your Access Key ID  
+AWS Secret Access Key [None]: Paste your Secret Access Key  
 Default region name [None]: us-east-1  
 Default output format [None]: json  
 
