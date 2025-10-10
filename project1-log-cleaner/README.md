@@ -31,7 +31,7 @@ aws-cli/2.15.X Python/3.X.X Windows/10 exe/AMD64
 Run:
 aws configure
 
-Fill in:
+Fill in: 
 AWS Access Key ID [None]: <Paste your Access Key ID>  
 AWS Secret Access Key [None]: <Paste your Secret Access Key>  
 Default region name [None]: us-east-1  
