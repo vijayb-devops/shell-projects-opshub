@@ -1,5 +1,22 @@
 # 🧩 Shell Scripting Project Series – Project 1: Log Cleaner
 
+## Log Cleaner Script Flowchart
+![Log Cleaner Script Flowchart](log_cleaner_flowchart.png)
+
+### Flowchart Summary
+The flowchart above visually represents the script logic — starting from configuration loading and argument parsing, validating the log directory, and then branching into dry-run or real execution modes. It ensures safe cleanup, detailed logging, and automated scheduling through cron.
+
+---
+
+## 📘 Table of Contents
+1. [Step 1: Install AWS CLI](#step-1-install-aws-cli)
+2. [Step 2: Create an IAM User with CLI Credentials](#step-2-create-an-iam-user-with-cli-credentials)
+3. [Step 3: Configure AWS CLI](#step-3-configure-aws-cli)
+4. [Step 4: Verify Authentication](#step-4-verify-authentication)
+5. [Step 5: Run `create_ubuntu_ec2.sh`](#step-5-run-create_ubuntu_ec2sh)
+6. [Step 6: Run and Understand `log_cleaner.sh`](#step-6-run-and-understand-log_cleanersh)
+7. [Step 7: Automate with Cron (Daily Log Files)](#step-7-automate-with-cron-daily-log-files)
+---
 
 ## Step 1: Install AWS CLI
 Follow AWS official docs: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html
@@ -156,74 +173,6 @@ rm -f /var/log/cleanup_*.log
 
 This makes the script **safe** (dry-run mode), **traceable** (logs every action), and **effective** (frees disk space automatically).
 
-## Log Cleaner Script Flowchart
-![Log Cleaner Script Flowchart](log_cleaner_flowchart.png)
-
-# Log Cleanup Script Flowchart Analysis
-
-## Overview
-This flowchart represents a comprehensive **log file cleanup script** designed to manage disk space by removing old log files based on configurable age thresholds.
-
-## Key Components and Parameters
-
-### Configuration Variables
-- `LOG_DIR`: Directory containing log files to be processed
-- `DAYS_OLD`: Age threshold (in days) for files to be considered for deletion
-- `LOG_FILE`: Location where script actions and results are recorded
-
-### Command Line Arguments
-- `--dry-run`: Test mode that shows what would be deleted without actually removing files
-- `--force`: Skip user confirmation prompts for automated execution
-
-## Workflow Breakdown
-
-### 1. Initialization Phase
-- **Start Script**: Entry point
-- **Load Configuration**: Reads the three main parameters (LOG_DIR, DAYS_OLD, LOG_FILE)
-- **Parse Arguments**: Processes command-line flags (--dry-run, --force)
-
-### 2. Validation Phase
-- **Directory Check**: Verifies that the specified `$LOG_DIR` exists
-- **Show Disk Usage (Before)**: Captures initial disk space usage for comparison
-
-### 3. File Discovery Phase
-- **Build Find Command**: Creates a command to locate files older than N days in the log directory
-
-### 4. Execution Decision Tree
-
-#### Dry Run Mode Path
-- If `--dry-run = true`: Lists files that would be deleted and logs them without actual deletion
-- Provides safe preview of actions
-
-#### Live Execution Path
-- **Confirmation Check**: If not using `--force`, prompts user for confirmation
-- **User Decision Points**:
-  - User can abort the operation
-  - User can confirm to proceed
-- **File Deletion**: Processes each file individually, logging success/failure for each deletion
-
-### 5. Completion Phase
-- **Log Total Files Deleted**: Records the final count of removed files
-- **Show Disk Usage (After)**: Displays updated disk space usage
-- **Display Log File Location & Contents**: Shows where actions were logged and their details
-- **End Script**: Clean termination
-
-## Key Features
-
-### Safety Mechanisms
-- Dry-run mode for testing
-- User confirmation prompts (unless forced)
-- Comprehensive logging of all actions
-
-### Monitoring Capabilities
-- Before/after disk usage comparison
-- Individual file deletion tracking
-- Complete audit trail in log files
-
-### Flexibility
-- Configurable age threshold
-- Optional interactive or automated execution
-- Detailed reporting and logging
 
 ## Usage Examples
 
@@ -241,7 +190,7 @@ This flowchart represents a comprehensive **log file cleanup script** designed t
 ### Sample Log Output
 
 Dry Run Example (`--dry-run`):
-```bash
+
 2025-09-24 21:12:45 - 🧹 Starting log cleanup in /var/log (older than 7 days)
 2025-09-24 21:12:45 - Would delete: /var/log/oldapp.log
 2025-09-24 21:12:45 - Would delete: /var/log/archive/syslog.1
