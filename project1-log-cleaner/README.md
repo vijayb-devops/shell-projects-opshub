@@ -1,10 +1,45 @@
-# 🧩 Shell Scripting Project Series – Project 1: Log Cleaner
+# 🧩 Shell Scripting Project Series  
+## 🧹Project 1: Log Cleaner
+
+Automate cleanup of old log files before disk crashes.  
+Inspired by real-world incidents where servers ran out of space due to unchecked logs.
+
+🎥 Watch the full walkthrough on YouTube → [Project 1: Log Cleaner Video](https://youtube.com/yourvideo)
+
+---
+
+## ⚙️ Features
+- Safe cleanup of logs older than a defined number of days
+- Dry-run mode for testing without deleting files
+- Disk usage summary before and after cleanup
+- Logging of all cleanup actions with timestamps
+- User confirmation before deletion
+- Automation-ready (cron compatible)
+
+---
+
+## 🧠 Learnings from this Project
+- Working with conditional logic (`if`, `else`)
+- Using commands like `find`, `df`, `rm`
+- Implementing dry-run vs real-run logic
+- Handling user input and safety confirmations
+- Logging and timestamping events
+- Automating tasks with cron jobs
+- Writing production-safe shell scripts
+
+---
 
 ## Log Cleaner Script Flowchart
 ![Log Cleaner Script Flowchart](log_cleaner_flowchart.png)
 
 ### Flowchart Summary
 The flowchart above visually represents the script logic — starting from configuration loading and argument parsing, validating the log directory, and then branching into dry-run or real execution modes. It ensures safe cleanup, detailed logging, and automated scheduling through cron.
+
+## 🧰 Prerequisites
+- AWS CLI installed
+- Access to AWS account with IAM permissions
+- Ubuntu 22.04 EC2 instance
+- Basic Linux command-line knowledge
 
 ---
 
